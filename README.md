@@ -1,5 +1,5 @@
 <div align="center">
-   
+
 # Linux Kernel Message Slot Module
 
 <p align="center">
@@ -12,7 +12,7 @@
 </div>
 
 
-## 🎯 Project Overview
+## Project Overview
 
 This project implements a Linux kernel module that provides a new IPC mechanism called **message slots**. A message slot is a character device file through which processes communicate using multiple concurrent message channels.
 
@@ -28,7 +28,7 @@ This project implements a Linux kernel module that provides a new IPC mechanism 
 
 ---
 
-## 📚 Technical Deep Dive
+## Technical Details
 
 ### Understanding IOCTLs (Input/Output Control)
 
@@ -56,7 +56,7 @@ These operations don't involve data transfer, so read/write wouldn't be appropri
    - **Purpose**: Sets censorship mode for this file descriptor
    - **Parameter**: 0 (disabled) or 1 (enabled)
    - **Effect**: When enabled, every 4th character in written messages becomes '#'
-   - **Design Rationale**: Demonstrates per-FD state management in kernel
+   - **Design Rationale**: Shows per-FD state management in the kernel
 
 **IOCTL Command Encoding:**
 
@@ -115,7 +115,7 @@ This simplifies the implementation for educational purposes, focusing on:
 - User-space/kernel-space data transfer
 - IOCTL command handling
 
-**Real-World Considerations:**
+**In Production:**
 
 In production kernel modules, you would need:
 ```c
@@ -135,7 +135,7 @@ static channel_t *get_channel(slot_t *slot, unsigned int id) {
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ### Data Structures
 
@@ -197,7 +197,7 @@ device_read() → get_slot() → get_channel() → copy to user
 
 ---
 
-## 🔧 System Architecture
+## System Architecture
 
 This section explains how the message slot system's components interact, from user-space applications down to kernel data structures.
 
@@ -265,7 +265,7 @@ This section explains how the message slot system's components interact, from us
 └─────────────────────────────────────────────────────────┘
 ```
 
-### System Call Deep Dive
+### System Calls in Detail
 
 #### 1. **IOCTL System Calls**
 
@@ -501,10 +501,10 @@ static ssize_t device_write(...) {
 ```
 
 **Memory Safety:**
-- ✅ **No Direct User Pointer Dereference**: Always use `copy_from_user`/`copy_to_user`
-- ✅ **Allocation Checks**: All `kmalloc` calls checked before use
-- ✅ **Buffer Overflow Prevention**: Length validated before copy operations
-- ✅ **Reference Counting**: `.owner = THIS_MODULE` prevents module unload during use
+- **No Direct User Pointer Dereference**: Always use `copy_from_user`/`copy_to_user`
+- **Allocation Checks**: All `kmalloc` calls checked before use
+- **Buffer Overflow Prevention**: Length validated before copy operations
+- **Reference Counting**: `.owner = THIS_MODULE` prevents module unload during use
 
 **Error Handling Strategy:**
 - **Validate Early**: Check all preconditions before allocation
@@ -514,7 +514,7 @@ static ssize_t device_write(...) {
 
 ---
 
-## 🚀 Building and Testing
+## Building and Testing
 
 ### Prerequisites
 
@@ -620,7 +620,7 @@ sudo apt-get install linux-headers-$(uname -r)
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 Kernel-Development-Lab/
@@ -656,7 +656,7 @@ Kernel-Development-Lab/
 
 ---
 
-## 🧠 Key Concepts Demonstrated
+## Key Concepts
 
 ### Kernel Programming
 - Character device driver implementation
@@ -674,11 +674,11 @@ Kernel-Development-Lab/
 - Clean, documented code with Doxygen comments
 - Error handling and validation
 - Freeing slots, channels and messages on module unload
-- Professional code organization
+- Organized code structure
 
 ---
 
-## 🎓 Learning Resources
+## Learning Resources
 
 - [Linux Kernel Module Programming Guide](https://sysprog21.github.io/lkmpg/)
 - [Linux Device Drivers (LDD3)](https://lwn.net/Kernel/LDD3/)
@@ -687,13 +687,13 @@ Kernel-Development-Lab/
 
 ---
 
-## ⚠️ Academic Integrity Notice
+## Academic Integrity Notice
 
 **This repository is for portfolio and educational purposes only.** If you are a student currently taking an Operating Systems course, copying this code violates academic integrity policies. I do not take responsibility for disciplinary actions against individuals who misuse this code.
 See the [LICENSE](./LICENSE) file for the full Academic Integrity Notice.
 
 ---
-## 📝 License
+## License
 
 This project is licensed under the MIT License with an Academic Integrity Notice.
 
@@ -703,7 +703,7 @@ See [LICENSE](./LICENSE) for full terms and the Academic Integrity Notice.
 
 
 
-**Note**: This README provides comprehensive documentation for technical interviews and portfolio reviews. For the original assignment specification, see `docs/instructions_kernel.txt`.
+**Note**: For the original assignment specification, see `docs/instructions_kernel.txt`.
 
 ---
 <div align="center">
