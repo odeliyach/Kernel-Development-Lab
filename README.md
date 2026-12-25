@@ -3,7 +3,7 @@
 # Linux Kernel Message Slot Module
 
 <p align="center">
-  <a href="https://github.com/odeliyach/Network-Infrastructure-C/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/odeliyach/Network-Infrastructure-C/ci.yml?label=CI&color=BAFFC9&logo=github-actions&logoColor=white" alt="CI"></a>
+  <a href="https://github.com/odeliyach/Kernel-Development-Lab/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/odeliyach/Kernel-Development-Lab/ci.yml?label=CI&color=BAFFC9&logo=github-actions&logoColor=white" alt="CI"></a>
   <img src="https://img.shields.io/badge/Linux%20Kernel-5.x%2B-B2B2FD?logo=linux&logoColor=white" alt="Kernel">
   <img src="https://img.shields.io/badge/Language-C-B2B2FD?logo=c&logoColor=white" alt="C">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-E2E2E2" alt="License"></a>
@@ -24,7 +24,7 @@ This project implements a Linux kernel module that provides a new IPC mechanism 
 - **Atomic Operations**: Read/write operations are atomic - entire messages are transferred
 - **Optional Censorship**: Per-file-descriptor censorship mode (replaces every 4th character with '#')
 - **Concurrent Access**: Multiple processes can use the same slot and channels
-- **Thread-Safe Design**: Proper synchronization prevents race conditions
+- **No Locking**: The assignment guarantees that operations never run concurrently, so the module does not synchronize access
 
 ---
 
@@ -169,7 +169,7 @@ slot_t (one per device minor number)
 
 **Cleanup:**
 - Module unload frees all memory (slots → channels → messages)
-- No per-FD cleanup needed (file->private_data freed by kernel)
+- Known issue: the per-FD state allocated in `device_open` is never freed, because the module has no `release` handler
 
 ### File Operations Flow
 
@@ -673,7 +673,7 @@ Kernel-Development-Lab/
 ### Software Engineering
 - Clean, documented code with Doxygen comments
 - Error handling and validation
-- Memory management without leaks
+- Freeing slots, channels and messages on module unload
 - Professional code organization
 
 ---
